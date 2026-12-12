@@ -1,0 +1,22 @@
+import "../src/provider.noqeri"
+function require(ok: bool): void { if !ok { print("NOQERI_TEST_FAILURE") } }
+let pattern: [u8; 8] = [40 as u8, 97 as u8, 98 as u8, 124 as u8, 99 as u8, 100 as u8, 41 as u8, 43 as u8]
+let hay: [u8; 9] = [122 as u8, 122 as u8, 97 as u8, 98 as u8, 99 as u8, 100 as u8, 97 as u8, 98 as u8, 33 as u8]
+let full: [u8; 6] = [97 as u8, 98 as u8, 99 as u8, 100 as u8, 97 as u8, 98 as u8]
+let h: u64 = 0 as u64
+let start: usize = 0 as usize
+let end: usize = 0 as usize
+require(regexCompileUtf8(&pattern[0 as usize], 8 as usize, &h) == 0 as i32)
+require(regexFullUtf8(h, &full[0 as usize], 6 as usize) == 1 as i32)
+require(regexFullUtf8(h, &hay[0 as usize], 9 as usize) == 0 as i32)
+require(regexSearchUtf8(h, &hay[0 as usize], 9 as usize, &start, &end) == 1 as i32)
+require(start == 2 as usize && end == 8 as usize)
+regexClose(h)
+let letters: [u8; 6] = [92 as u8, 112 as u8, 123 as u8, 76 as u8, 125 as u8, 43 as u8]
+let utf: [u8; 5] = [195 as u8, 169 as u8, 230 as u8, 188 as u8, 162 as u8]
+require(regexCompileUtf8(&letters[0 as usize], 6 as usize, &h) == 0 as i32)
+require(regexFullUtf8(h, &utf[0 as usize], 5 as usize) == 1 as i32)
+regexClose(h)
+let invalid: [u8; 1] = [40 as u8]
+require(regexCompileUtf8(&invalid[0 as usize], 1 as usize, &h) < 0 as i32 && h == 0 as u64)
+print("provider tests: OK")
