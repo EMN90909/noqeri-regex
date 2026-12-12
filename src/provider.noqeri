@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+module noqeri.regex.provider
+@abi("C") extern function nq_re2_compile(pattern: *u8, n: usize, out: *u64): i32
+@abi("C") extern function nq_re2_close(handle: u64): void
+@abi("C") extern function nq_re2_full(handle: u64, text: *u8, n: usize): i32
+@abi("C") extern function nq_re2_search(handle: u64, text: *u8, n: usize, start: *usize, end: *usize): i32
+// RE2 gives bounded-memory, non-backtracking UTF-8 regular expressions.
+// Match returns 1, no match 0, error negative. Offsets are byte offsets.
+export function regexCompileUtf8(pattern: *u8, n: usize, out: *u64): i32 { return nq_re2_compile(pattern, n, out) }
+export function regexClose(handle: u64): void { nq_re2_close(handle) }
+export function regexFullUtf8(handle: u64, text: *u8, n: usize): i32 { return nq_re2_full(handle, text, n) }
+export function regexSearchUtf8(handle: u64, text: *u8, n: usize, start: *usize, end: *usize): i32 { return nq_re2_search(handle, text, n, start, end) }
